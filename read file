@@ -1,0 +1,185 @@
+팀 프로젝트라면 각자 노트북에서 같은 수면 데이터를 조회하고 등록할 수 있는 공용 서버를 사용하는 것이 중요합니다.
+
+한 사람의 노트북에만 FastAPI와 데이터베이스를 설치하면 다른 팀원은 그 노트북이 켜져 있고 네트워크로 연결되어 있을 때만 접근할 수 있습니다.
+
+따라서 다음 구조를 추천합니다.
+
+1. 팀 프로젝트 추천 구조
+팀원 A 노트북
+
+웹사이트 접속
+
+팀원 B 노트북
+
+웹사이트 접속
+
+팀원 C 노트북
+
+웹사이트 접속
+
+공용 웹사이트 및 REST API 서버
+
+FastAPI · 모든 팀원의 요청 처리
+
+공용 데이터베이스
+
+수면 기록 · 사용자 정보 · 분석 결과
+
+이렇게 구성하면 팀원들이 서로 다른 노트북에서 접속해도 같은 데이터베이스를 사용하게 됩니다.
+
+2. 먼저 가입하거나 설치할 사이트
+팀원 3명이 각자 노트북을 사용한다는 기준으로, 다음 6가지를 준비하면 됩니다.
+
+Is GitHub down? | GitHub outage details
+① GitHub — 팀 코드 공유
+
+필수
+팀원 3명이 같은 프로젝트 코드 사용
+
+코드 수정 내역 관리
+
+각자 작업한 코드를 합치기
+
+GitHub 가입 · GitHub Desktop 설치
+
+GitHub Free에서도 비공개 저장소에 협업자를 초대할 수 있습니다. 
+
+GitHub Docs
++1
+
+precis0x (@precisox) on X
+② Visual Studio Code — 코드 작성
+
+필수
+Python 및 웹사이트 개발
+
+FastAPI 서버 실행
+
+GitHub 연동
+
+VS Code 다운로드
+The Python Programming Logo: A Symbol Of Innovation And Community
+ – peerdh.com
+③ Python — 서버 및 AI 분석
+
+필수
+FastAPI 서버 구축
+
+가상 수면 데이터 생성
+
+수면 패턴 분석
+
+Python 다운로드
+Supabase - Review, Pricing & Alternatives | Delv
+④ Supabase — 공용 데이터베이스
+
+강력 추천
+팀원 모두 동일한 수면 데이터 조회
+
+사용자별 수면 기록 저장
+
+PostgreSQL 데이터베이스 제공
+
+Supabase 가입
+무료 플랜은 데이터베이스 500MB 등을 제공하지만, 1주일간 비활성 상태이면 프로젝트가 일시 중지될 수 있습니다. 
+
+Supabase
++1
+
+Render: $100 Million Series C Extension At $1.5 Billion Valuation Raised For Modern Cloud Platform
+⑤ Render — 공용 서버 배포
+
+추천
+FastAPI 서버를 인터넷에 배포
+
+팀원 모두 같은 API 주소 사용
+
+별도 노트북에서 서버를 실행하지 않아도 접속 가능
+
+Render 가입
+무료 서버는 15분간 요청이 없으면 중지되고, 다음 접속 때 다시 시작하는 데 약 1분이 걸릴 수 있습니다. 
+
+Render Docs
++1
+
+File:Git icon.svg - Wikimedia Commons
+⑥ Git — 코드 버전 관리
+
+필수
+코드 변경 이력 저장
+
+팀원 간 수정 사항 동기화
+
+Git 다운로드
+3. 최종적으로 사용할 조합
+제가 추천하는 무료 개발 구성을 정리하면 다음과 같습니다.
+
+구성
+
+사용할 서비스
+
+코드 작성
+
+VS Code
+
+팀 코드 공유
+
+GitHub
+
+서버 개발
+
+Python + FastAPI
+
+공용 데이터 저장
+
+Supabase
+
+서버 배포
+
+Render
+
+웹사이트 배포
+
+Render Static Site
+
+특히 SQLite 대신 Supabase PostgreSQL을 공용 데이터베이스로 사용하는 것을 추천합니다. Render 무료 서버는 로컬 파일이 재시작이나 재배포 때 사라질 수 있으므로, SQLite 파일을 서버에 저장하는 방식은 팀 프로젝트의 공용 데이터 저장소로 적합하지 않습니다. 
+
+Render Docs
++1
+
+4. 팀원 3명의 작업 방식
+공동 프로젝트 작업 분담
+
+3인 기준
+팀원 A — 웹사이트
+
+수면 대시보드, 그래프, 사용자 화면
+
+팀원 B — REST API 및 데이터베이스
+
+FastAPI, Supabase 연결, 수면 기록 관리
+
+팀원 C — 수면 분석
+
+가상 수면 데이터 생성, 분석 알고리즘, 개선 제안
+
+공동 결과물
+
+하나의 웹사이트, 하나의 REST API 서버, 하나의 공용 데이터베이스
+
+5. 지금 당장 준비할 것
+처음부터 모든 서비스를 설정할 필요는 없습니다.
+
+
+팀원 3명 모두 GitHub 가입
+
+팀원 3명 모두 VS Code 설치
+
+Python 설치
+
+팀 공용 GitHub 저장소 생성
+
+Supabase 계정 생성
+
+Render 계정 생성
+주의: 초기에는 가상 수면 데이터만 사용하세요. 실제 수면 기록은 개인 건강정보이므로 추후 로그인 인증, 사용자별 데이터 접근 권한, HTTPS 등을 적용한 뒤 연동하는 것이 안전합니다.
